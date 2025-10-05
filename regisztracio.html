@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regisztráció</title>
+    <style>
+        body {
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;    
+            align-items: center;        
+            height: 100%;              
+            font-family: sans-serif;
+        }
+        label, input {
+            margin: 5px;
+            width: 100%;
+            border-radius: 10px;
+        }
+        input {
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0473e9;
+            border: none;
+            color: white;
+            border-radius: 10px;
+        }
+        button:hover {
+            background-color: #02468f;
+        }
+        #uresdiv {
+            margin-top: 15px;
+        }      
+    </style>
+</head>
+<body>
+    <div>
+        <label for="email">E-mail:</label>
+        <input type="text" id="email" placeholder="Email">
+        <br><br>
+
+        <label for="jelszo">Jelszó:</label>
+        <input type="password" id="jelszo" placeholder="Jelszó">
+        <br><br>
+
+        <label for="jelszo2">Jelszó újra:</label>
+        <input type="password" id="jelszo2" placeholder="Jelszó újra">
+        <br><br>
+
+        <button id="gomb">Bejelentkezés</button>
+        <br><br>
+
+        <div id="uresdiv"></div>
+    </div>
+
+    <script>
+        const gomb = document.getElementById("gomb");
+        const email = document.getElementById("email");
+        const jelszo = document.getElementById("jelszo");
+        const jelszo2 = document.getElementById("jelszo2");
+        const uresdiv = document.getElementById("uresdiv");
+
+        gomb.addEventListener("click", () => {
+            let jelszofalse = true;
+            let emailfalse = true;
+            uresdiv.innerHTML = ""; 
+
+            if (!email.value.includes("@") || !email.value.includes(".")) {
+                emailfalse = false;
+            } 
+            else {
+                const pont = email.value.split(".");
+                if (pont[1].length !== 2 && pont[1].length !== 3) {
+                    emailfalse = false;
+                }
+            }
+
+            if (jelszo.value !== jelszo2.value) {
+                jelszofalse = false;
+            }
+
+            if(jelszofalse == false && emailfalse == true) {
+                alert("A két jelszó nem egyezik!");
+            }
+
+            if(jelszofalse == true && emailfalse == false) {
+                alert("Hibás e-mail cím!");
+            }
+
+            if(jelszofalse == false && emailfalse == false) {
+                alert("Hibás e-mail cím és a két jelszó nem egyezik!");
+            }
+
+            if (jelszofalse == true && emailfalse == true) {
+                uresdiv.innerHTML = "Sikeres bejelentkezés!";
+            }
+
+        });
+    </script>
+</body>
+</html>
